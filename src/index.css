@@ -1,0 +1,114 @@
+@import "tailwindcss";
+@source "../index.html";
+@source "../src";
+
+@theme {
+  --color-forest: #176B45;
+  --color-forest-deep: #124B35;
+  --color-forest-light: #E8F5E9;
+  --color-cream: #FAF9F2;
+  --color-harvest: #F4C542;
+  --color-harvest-dark: #D9A721;
+  --color-ink: #263238;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Poppins", system-ui, sans-serif;
+}
+
+@layer base {
+  html, body {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #FAF9F2;
+    color: #263238;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: rgba(23, 107, 69, 0.12);
+  }
+
+  button, a, input, select, textarea {
+    touch-action: manipulation;
+  }
+
+  @media (max-width: 640px) {
+    input, select, textarea {
+      font-size: 16px !important;
+    }
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+    border-color: #176B45;
+    box-shadow: 0 0 0 3px rgba(23, 107, 69, 0.14);
+  }
+}
+
+.card-surface {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(18, 75, 53, 0.1);
+  border-radius: 1.25rem;
+  box-shadow:
+    0 1px 2px rgba(18, 75, 53, 0.04),
+    0 8px 24px -4px rgba(18, 75, 53, 0.06);
+}
+
+.card-interactive {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(18, 75, 53, 0.1);
+  border-radius: 1.25rem;
+  box-shadow:
+    0 1px 2px rgba(18, 75, 53, 0.04),
+    0 8px 24px -4px rgba(18, 75, 53, 0.06);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease;
+}
+
+.card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: rgba(23, 107, 69, 0.28);
+  box-shadow:
+    0 4px 10px rgba(18, 75, 53, 0.06),
+    0 18px 36px -8px rgba(18, 75, 53, 0.12);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #176B45 0%, #124B35 100%);
+  color: #FFFFFF;
+  font-weight: 600;
+  border-radius: 0.875rem;
+  box-shadow: 0 2px 6px rgba(18, 75, 53, 0.22);
+  transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow: 0 6px 18px rgba(23, 107, 69, 0.28);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.btn-secondary {
+  background-color: #F4C542;
+  color: #124B35;
+  font-weight: 600;
+  border-radius: 0.875rem;
+  box-shadow: 0 2px 6px rgba(217, 167, 33, 0.22);
+  transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: #eab72c;
+  box-shadow: 0 6px 16px rgba(217, 167, 33, 0.3);
+}
+
+.btn-secondary:active:not(:disabled) {
+  transform: scale(0.985);
+}
